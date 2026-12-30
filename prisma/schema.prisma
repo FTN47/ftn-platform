@@ -7,19 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
-  TRADER
-  ADMIN
-  SUPPORT
-}
-
-enum UserStatus {
-  PENDING
-  ACTIVE
-  SUSPENDED
-  CLOSED
-}
-
 enum ProgramStatus {
   DRAFT
   REVIEW
@@ -54,32 +41,21 @@ enum PaymentIntentStatus {
   REFUNDED
 }
 
-model User {
-  id              String          @id @default(uuid()) @db.Uuid
-  email           String          @unique @db.VarChar(320)
-  role            UserRole        @default(TRADER)
-  status          UserStatus      @default(PENDING)
-  emailVerifiedAt DateTime?
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
-  profile         TraderProfile?
-  accounts        EvaluationAccount[]
-  events          AccountEvent[]  @relation("EventActor")
-  paymentIntents  PaymentIntent[]
+model Profile {
+  id             String             @id @db.Uuid
+  email          String             @unique @db.VarChar(320)
+  firstName      String             @default("") @map("first_name") @db.VarChar(80)
+  lastName       String             @default("") @map("last_name") @db.VarChar(80)
+  role           String             @default("trader") @db.VarChar(16)
+  status         String             @default("pending") @db.VarChar(16)
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+  accounts       EvaluationAccount[]
+  events         AccountEvent[]     @relation("EventActor")
+  paymentIntents PaymentIntent[]
 
   @@index([status, createdAt])
-}
-
-model TraderProfile {
-  id          String   @id @default(uuid()) @db.Uuid
-  userId      String   @unique @db.Uuid
-  firstName   String   @db.VarChar(80)
-  lastName    String   @db.VarChar(80)
-  countryCode String?  @db.VarChar(2)
-  timezone    String?  @db.VarChar(64)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@map("profiles")
 }
 
 model Program {
@@ -113,7 +89,7 @@ model EvaluationAccount {
   activatedAt      DateTime?
   closedAt         DateTime?
   updatedAt        DateTime         @updatedAt
-  user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user             Profile          @relation(fields: [userId], references: [id], onDelete: Restrict)
   program          Program          @relation(fields: [programId], references: [id], onDelete: Restrict)
   events           AccountEvent[]
 
@@ -130,7 +106,7 @@ model AccountEvent {
   metadata          Json?
   createdAt         DateTime          @default(now())
   account           EvaluationAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
-  actor             User?             @relation("EventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  actor             Profile?          @relation("EventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
 
   @@index([accountId, createdAt])
   @@index([actorUserId, createdAt])
@@ -146,7 +122,7 @@ model PaymentIntent {
   status            PaymentIntentStatus @default(CREATED)
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
-  user              User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user              Profile             @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId, status, createdAt])
 }
