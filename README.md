@@ -11,7 +11,9 @@ This repository contains a frontend preview and foundational Next.js infrastruct
 - Trader dashboard: preview only; no real account, balance, or performance data.
 - Health endpoint: available at `/api/health`; reports application mode and disabled capabilities.
 - Initial PostgreSQL data-model draft: added under `prisma/schema.prisma`; not yet validated against a live database or migrated.
-- Authentication, identity verification, payment processing, payouts, broker connectivity, and trading evaluation: not connected.
+- Supabase Auth SSR integration: code is wired for email/password sign-up, sign-in, PKCE callback, sign-out, cookie refresh, and a server-protected dashboard. It remains inactive until project keys are configured.
+- Supabase profile migration with Row Level Security: prepared under `supabase/migrations/`; not yet applied to a live project.
+- Identity verification, payment processing, payouts, broker connectivity, and trading evaluation: not connected.
 
 ## Technology
 
@@ -38,6 +40,10 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+## Supabase setup
+
+Follow [`docs/SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md) to create a project, configure public keys, allow the email callback, and apply the profile migration. Never commit service-role keys or database passwords.
 
 ## Environment variables
 
