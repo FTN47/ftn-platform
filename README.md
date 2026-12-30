@@ -10,7 +10,8 @@ This repository contains a frontend preview and foundational Next.js infrastruct
 - Login and registration screens: visual prototypes only; no credentials are processed or stored.
 - Trader dashboard: preview only; no real account, balance, or performance data.
 - Health endpoint: available at `/api/health`; reports application mode and disabled capabilities.
-- Database, authentication, identity verification, payment processing, payouts, broker connectivity, and trading evaluation: not connected.
+- Initial PostgreSQL data-model draft: added under `prisma/schema.prisma`; not yet validated against a live database or migrated.
+- Authentication, identity verification, payment processing, payouts, broker connectivity, and trading evaluation: not connected.
 
 ## Technology
 
