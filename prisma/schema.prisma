@@ -1,0 +1,152 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  TRADER
+  ADMIN
+  SUPPORT
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum ProgramStatus {
+  DRAFT
+  REVIEW
+  AVAILABLE
+  PAUSED
+  RETIRED
+}
+
+enum EvaluationStatus {
+  PENDING
+  ACTIVE
+  PASSED
+  FAILED
+  PAUSED
+  CLOSED
+}
+
+enum AccountEventType {
+  CREATED
+  STATUS_CHANGED
+  METRIC_SNAPSHOT
+  RULE_BREACH_RECORDED
+  ADMIN_NOTE
+}
+
+enum PaymentIntentStatus {
+  CREATED
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+model User {
+  id              String          @id @default(uuid()) @db.Uuid
+  email           String          @unique @db.VarChar(320)
+  role            UserRole        @default(TRADER)
+  status          UserStatus      @default(PENDING)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  profile         TraderProfile?
+  accounts        EvaluationAccount[]
+  events          AccountEvent[]  @relation("EventActor")
+  paymentIntents  PaymentIntent[]
+
+  @@index([status, createdAt])
+}
+
+model TraderProfile {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @unique @db.Uuid
+  firstName   String   @db.VarChar(80)
+  lastName    String   @db.VarChar(80)
+  countryCode String?  @db.VarChar(2)
+  timezone    String?  @db.VarChar(64)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Program {
+  id               String          @id @default(uuid()) @db.Uuid
+  code             String          @db.VarChar(48)
+  version          Int             @default(1)
+  name             String          @db.VarChar(120)
+  description      String          @db.VarChar(2000)
+  status           ProgramStatus   @default(DRAFT)
+  startingBalance  Decimal         @db.Decimal(18, 2)
+  profitTargetPct  Decimal         @db.Decimal(7, 4)
+  maxDailyLossPct  Decimal         @db.Decimal(7, 4)
+  maxTotalLossPct  Decimal         @db.Decimal(7, 4)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  accounts         EvaluationAccount[]
+
+  @@unique([code, version])
+  @@index([status, createdAt])
+}
+
+model EvaluationAccount {
+  id               String           @id @default(uuid()) @db.Uuid
+  userId           String           @db.Uuid
+  programId        String           @db.Uuid
+  status           EvaluationStatus @default(PENDING)
+  startingBalance  Decimal          @db.Decimal(18, 2)
+  currentBalance   Decimal          @db.Decimal(18, 2)
+  currentEquity    Decimal          @db.Decimal(18, 2)
+  createdAt        DateTime         @default(now())
+  activatedAt      DateTime?
+  closedAt         DateTime?
+  updatedAt        DateTime         @updatedAt
+  user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  program          Program          @relation(fields: [programId], references: [id], onDelete: Restrict)
+  events           AccountEvent[]
+
+  @@index([userId, status, createdAt])
+  @@index([programId, status])
+}
+
+model AccountEvent {
+  id                String            @id @default(uuid()) @db.Uuid
+  accountId         String            @db.Uuid
+  actorUserId       String?           @db.Uuid
+  type              AccountEventType
+  summary           String            @db.VarChar(500)
+  metadata          Json?
+  createdAt         DateTime          @default(now())
+  account           EvaluationAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  actor             User?             @relation("EventActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([accountId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model PaymentIntent {
+  id                String              @id @default(uuid()) @db.Uuid
+  userId            String              @db.Uuid
+  provider          String              @db.VarChar(40)
+  providerReference String?             @unique @db.VarChar(180)
+  amount            Decimal             @db.Decimal(18, 2)
+  currency          String              @db.VarChar(3)
+  status            PaymentIntentStatus @default(CREATED)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  user              User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status, createdAt])
+}
