@@ -1,6 +1,6 @@
 # Supabase setup for FTN
 
-The application is wired for Supabase Auth using the official `@supabase/ssr` cookie-based integration for Next.js 15. The application does not become live until a real Supabase project is configured and the migration is applied.
+The application is wired for Supabase Auth using the official `@supabase/ssr` cookie-based integration for Next.js 15. Sign-up, sign-in, PKCE email callback, sign-out, cookie refresh, and server-side dashboard protection are implemented. The application does not become live until a real Supabase project is configured and the migration is applied.
 
 ## 1. Create the project
 
