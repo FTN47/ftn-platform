@@ -125,6 +125,83 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section className="border-y border-white/[.07] bg-[#0b111b]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-400">Cómo funciona</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-bold sm:text-4xl">Un camino claro desde el primer día.</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              ["01", "Crea tu perfil", "Regístrate y mantén tu información y preferencias en un solo lugar."],
+              ["02", "Conoce las reglas", "Revisa objetivos, límites de riesgo, costes y condiciones antes de elegir un programa."],
+              ["03", "Sigue tu progreso", "Consulta el estado de tu evaluación y las acciones pendientes desde tu panel."],
+            ].map(([number, title, detail]) => (
+              <article key={number} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                <span className="text-sm font-bold text-cyan-400">{number}</span>
+                <h3 className="mt-5 text-xl font-bold">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-400">Diseñado para traders</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Menos confusión. Más claridad.</h2>
+            <p className="mt-4 leading-7 text-slate-400">Estamos construyendo una experiencia sencilla, con información visible y procesos que se puedan revisar.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Panel centralizado", "Perfil, cuentas, progreso y solicitudes en un solo espacio."],
+              ["Reglas visibles", "Condiciones y versiones accesibles antes de participar."],
+              ["Historial auditable", "Acciones y cambios importantes con registro de actividad."],
+              ["Soporte organizado", "Canal de ayuda y seguimiento de consultas."],
+            ].map(([title, detail]) => (
+              <article key={title} className="rounded-2xl border border-white/10 bg-[#101722] p-5">
+                <h3 className="font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-400">{detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-white/[.07] bg-white/[.015]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-400">Preguntas frecuentes</p>
+          <h2 className="mt-3 text-3xl font-bold">Lo que debes saber.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {[
+              ["¿Puedo comprar un challenge ahora?", "Todavía no. Los programas, precios y reglas finales no están publicados y no se aceptan pagos."],
+              ["¿Las cuentas operan en mercados reales?", "La infraestructura de trading aún no está conectada. Antes de cualquier lanzamiento se explicará claramente si cada programa es simulado o utiliza capital real."],
+              ["¿FTN garantiza ganancias o retiros?", "No. El trading implica riesgo y ningún resultado, aprobación o recompensa está garantizado."],
+              ["¿Qué puedo hacer hoy?", "Puedes crear un perfil de acceso y conocer el desarrollo de la plataforma. El registro no activa una cuenta de trading."],
+            ].map(([question, answer]) => (
+              <article key={question} className="rounded-2xl border border-white/10 bg-[#0d1420] p-6">
+                <h3 className="font-bold">{question}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="rounded-3xl border border-cyan-400/20 bg-gradient-to-r from-cyan-400/10 to-[#101722] p-8 sm:p-12">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-300">FTN / Early access</p>
+          <div className="mt-4 flex flex-col items-start justify-between gap-7 md:flex-row md:items-end">
+            <div>
+              <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">Sé parte de la próxima etapa.</h2>
+              <p className="mt-3 max-w-xl leading-7 text-slate-300">Crea tu perfil y sigue la evolución de FTN. El acceso anticipado no requiere pago.</p>
+            </div>
+            <Link href="/register" className="shrink-0 rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-cyan-300">Crear perfil gratis</Link>
+          </div>
+        </div>
+      </section>
+
       <footer className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-xs leading-6 text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <div><span className="font-black tracking-[.2em] text-white">FTN<span className="text-cyan-400">.</span></span><p className="mt-1">Funding & Trading Network</p></div>
