@@ -1,0 +1,24 @@
+# Supabase local project configuration.
+# The GitHub integration's linked remote project is configured in Supabase.
+# This local identifier is not a project secret or a remote project credential.
+project_id = "ftn-platform"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000"]
