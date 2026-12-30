@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+// Keep internal navigation compatible with Next.js production builds.
+
 const programs = [
   {
     number: "01",
