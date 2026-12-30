@@ -1,15 +1,56 @@
 # FTN — Funding & Trading Network
 
-Initial web foundation for the FTN prop-trading platform.
+FTN is a web platform in development for a future prop-trading / trader-evaluation business.
 
-## Planned modules
-- Trader registration and dashboard
-- Challenge and Instant Funding product flows
-- Evaluation rules and account tracking
-- Future MT5 and BitPay integrations
+## Current status
 
-## Safety and launch status
-This repository is a development scaffold, not a live trading, brokerage, custody, or payment service. Deposits, payouts, funded-account activation, and trading connections remain disabled until legal/compliance review, provider approval, security testing, and production configuration are complete.
+This repository contains a frontend preview and foundational Next.js infrastructure. It is **not a live financial service**.
 
-## Development
-Requires Node.js 20+. Run `npm install`, then `npm run dev`.
+- Public landing page and program previews: implemented.
+- Login and registration screens: visual prototypes only; no credentials are processed or stored.
+- Trader dashboard: preview only; no real account, balance, or performance data.
+- Health endpoint: available at `/api/health`; reports application mode and disabled capabilities.
+- Database, authentication, identity verification, payment processing, payouts, broker connectivity, and trading evaluation: not connected.
+
+## Technology
+
+- Next.js 15 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+
+## Local development
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Quality checks:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` when configuring services. Never commit real secrets, API tokens, database passwords, or private keys.
+
+## Planned engineering sequence
+
+1. Choose and configure the production database and authentication provider.
+2. Implement secure server-side sessions, email verification, password reset, and access control.
+3. Define user profiles, program versions, evaluation accounts, and immutable audit events.
+4. Add admin workflows and operational monitoring.
+5. Integrate payment and trading providers only after legal/compliance review, provider approval, security testing, and production configuration.
+6. Complete end-to-end, abuse, and security testing before any public launch.
+
+## Important safeguards
+
+FTN must not represent simulated metrics as real trading results or imply that a user has a funded account before an approved provider and operational process exist. No deposits, payouts, funded-account activation, or live trading connections are enabled in this repository.
