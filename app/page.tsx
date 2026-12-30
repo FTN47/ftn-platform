@@ -15,7 +15,7 @@ export default function Home() {
           <p className="mb-5 text-sm font-semibold uppercase tracking-[.28em] text-cyan-400">Funding & Trading Network</p>
           <h1 className="max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">Trade with a plan. <span className="text-cyan-400">Grow with discipline.</span></h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">Una plataforma para traders que buscan demostrar consistencia, seguir reglas claras y avanzar con responsabilidad.</p>
-          <a href="#programas" className="mt-9 inline-block rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-300">Explorar programas</a>
+          <div className="mt-9 flex flex-wrap gap-3"><a href="#programas" className="inline-block rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-300">Explorar programas</a><a href="/login" className="inline-block rounded-xl border border-white/15 px-6 py-3 font-semibold text-white hover:bg-white/5">Iniciar sesión</a><a href="/register" className="inline-block rounded-xl border border-white/15 px-6 py-3 font-semibold text-white hover:bg-white/5">Crear cuenta</a></div>
         </div>
         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#142235] to-[#0c111b] p-7 shadow-2xl">
           <p className="text-sm text-slate-400">FTN / Platform status</p>
