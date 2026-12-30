@@ -45,6 +45,10 @@ npm run build
 
 Follow [`docs/SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md) to create a project, configure public keys, allow the email callback, and apply the profile migration. Never commit service-role keys or database passwords.
 
+## Supabase GitHub deployment
+
+The Supabase GitHub integration is configured to watch `main`. New commits to `main` trigger Supabase deployment of pending files under `supabase/migrations/`. Check the Supabase project deployment logs to confirm each migration succeeds; a GitHub commit alone does not prove the database was updated.
+
 ## Environment variables
 
 Copy `.env.example` to `.env.local` when configuring services. Never commit real secrets, API tokens, database passwords, or private keys.
