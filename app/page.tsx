@@ -72,7 +72,7 @@ export default function Home() {
             <div className="mt-8 space-y-3">
               {[
                 ["Experiencia web", "En desarrollo", "bg-cyan-400"],
-                ["Autenticación", "Pendiente de configurar", "bg-slate-500"],
+                ["Autenticación", "Registro en pruebas", "bg-cyan-400"],
                 ["Pagos y trading", "Desactivados", "bg-slate-500"],
               ].map(([name, status, dot]) => (
                 <div key={name} className="flex items-center justify-between gap-4 rounded-xl border border-white/[.06] bg-black/20 px-4 py-3">
