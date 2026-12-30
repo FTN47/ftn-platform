@@ -4,8 +4,8 @@ This document describes the first relational data model for the FTN platform. Th
 
 ## Core entities
 
-- **User** — account identity, role, and lifecycle status. Passwords and authentication secrets are intentionally not stored in this model; an authentication provider will own credential handling.
-- **TraderProfile** — trader-facing profile fields separated from login identity.
+- **Supabase Auth user** — account identity, password handling, email verification, and sessions are owned by Supabase Auth in `auth.users`.
+- **Profile** — FTN trader-facing profile in `public.profiles`, linked one-to-one to the Supabase Auth UUID. Role and status are database-controlled; the browser cannot grant itself admin/support privileges.
 - **Program** — versioned program rules. Each version is immutable in production once an evaluation references it; publish a new version for rule changes.
 - **EvaluationAccount** — trader's evaluation record and financial metrics. No broker or live account is implied.
 - **AccountEvent** — append-oriented event history for traceability. Application code must restrict writes and never expose admin notes or raw metadata to traders.
