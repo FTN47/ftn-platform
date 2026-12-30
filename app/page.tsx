@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const programs = [
   {
     number: "01",
@@ -27,12 +29,12 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden text-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="/" aria-label="FTN, inicio" className="text-2xl font-black tracking-[0.22em]">
+        <Link href="/" aria-label="FTN, inicio" className="text-2xl font-black tracking-[0.22em]">
           FTN<span className="text-cyan-400">.</span>
-        </a>
+        </Link>
         <nav aria-label="Navegación principal" className="flex items-center gap-3">
-          <a href="#programas" className="hidden px-3 py-2 text-sm text-slate-300 transition hover:text-white sm:block">Programas</a>
-          <a href="/login" className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold transition hover:border-cyan-400/60 hover:bg-white/5">Acceso trader</a>
+          <Link href="#programas" className="hidden px-3 py-2 text-sm text-slate-300 transition hover:text-white sm:block">Programas</Link>
+          <Link href="/login" className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold transition hover:border-cyan-400/60 hover:bg-white/5">Acceso trader</Link>
         </nav>
       </header>
 
@@ -50,8 +52,8 @@ export default function Home() {
             evaluación responsable y seguimiento del rendimiento.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#programas" className="rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300">Conocer programas</a>
-            <a href="/register" className="rounded-xl border border-white/15 px-6 py-3.5 font-semibold transition hover:border-white/30 hover:bg-white/5">Crear perfil</a>
+            <Link href="#programas" className="rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300">Conocer programas</Link>
+            <Link href="/register" className="rounded-xl border border-white/15 px-6 py-3.5 font-semibold transition hover:border-white/30 hover:bg-white/5">Crear perfil</Link>
           </div>
           <p className="mt-5 text-xs text-slate-500">Plataforma en desarrollo · No se ofrecen cuentas ni servicios de trading en vivo.</p>
         </div>
