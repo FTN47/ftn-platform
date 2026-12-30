@@ -1,40 +1,133 @@
 const programs = [
-  { name: "Challenge", detail: "Demuestra consistencia y cumple reglas de evaluación." },
-  { name: "Instant Funding", detail: "Acceso directo sujeto a revisión y aprobación." },
+  {
+    number: "01",
+    name: "Challenge",
+    label: "Evaluación por etapas",
+    detail:
+      "Demuestra disciplina y consistencia siguiendo objetivos y límites definidos antes de operar.",
+    points: ["Reglas visibles antes de empezar", "Seguimiento de objetivos", "Estado de evaluación"],
+  },
+  {
+    number: "02",
+    name: "Instant Funding",
+    label: "Acceso sujeto a aprobación",
+    detail:
+      "Un programa de acceso directo que se diseñará con condiciones, límites y criterios transparentes.",
+    points: ["Condiciones publicadas", "Gestión de riesgo", "Proceso sujeto a aprobación"],
+  },
+];
+
+const principles = [
+  ["Reglas claras", "Las condiciones deben conocerse antes de participar."],
+  ["Riesgo primero", "Los límites y la protección del capital son parte central del diseño."],
+  ["Transparencia", "El estado de cada función se comunica sin prometer resultados."],
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#080b12] text-white">
+    <main className="min-h-screen overflow-hidden text-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="/" className="text-xl font-black tracking-[0.22em]">FTN<span className="text-cyan-400">.</span></a>
-        <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">PLATFORM PREVIEW</span>
+        <a href="/" aria-label="FTN, inicio" className="text-2xl font-black tracking-[0.22em]">
+          FTN<span className="text-cyan-400">.</span>
+        </a>
+        <nav aria-label="Navegación principal" className="flex items-center gap-3">
+          <a href="#programas" className="hidden px-3 py-2 text-sm text-slate-300 transition hover:text-white sm:block">Programas</a>
+          <a href="/login" className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold transition hover:border-cyan-400/60 hover:bg-white/5">Acceso trader</a>
+        </nav>
       </header>
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 pb-20 pt-16 md:grid-cols-[1.2fr_.8fr] md:items-center">
+
+      <section className="mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-14 md:grid-cols-[1.15fr_.85fr] md:items-center md:pt-24">
         <div>
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[.28em] text-cyan-400">Funding & Trading Network</p>
-          <h1 className="max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-7xl">Trade with a plan. <span className="text-cyan-400">Grow with discipline.</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">Una plataforma para traders que buscan demostrar consistencia, seguir reglas claras y avanzar con responsabilidad.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><a href="#programas" className="inline-block rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-300">Explorar programas</a><a href="/login" className="inline-block rounded-xl border border-white/15 px-6 py-3 font-semibold text-white hover:bg-white/5">Iniciar sesión</a><a href="/register" className="inline-block rounded-xl border border-white/15 px-6 py-3 font-semibold text-white hover:bg-white/5">Crear cuenta</a></div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[.07] px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            FUNDING & TRADING NETWORK
+          </div>
+          <h1 className="max-w-3xl text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">
+            La disciplina abre el camino. <span className="text-cyan-400">La consistencia lo construye.</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">
+            FTN está construyendo un espacio para traders enfocado en reglas transparentes,
+            evaluación responsable y seguimiento del rendimiento.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#programas" className="rounded-xl bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:-translate-y-0.5 hover:bg-cyan-300">Conocer programas</a>
+            <a href="/register" className="rounded-xl border border-white/15 px-6 py-3.5 font-semibold transition hover:border-white/30 hover:bg-white/5">Crear perfil</a>
+          </div>
+          <p className="mt-5 text-xs text-slate-500">Plataforma en desarrollo · No se ofrecen cuentas ni servicios de trading en vivo.</p>
         </div>
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#142235] to-[#0c111b] p-7 shadow-2xl">
-          <p className="text-sm text-slate-400">FTN / Platform status</p>
-          <h2 className="mt-3 text-3xl font-bold">Building phase</h2>
-          <p className="mt-3 leading-7 text-slate-400">Estamos preparando la infraestructura. No se aceptan depósitos ni se activan cuentas reales en esta etapa.</p>
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-white/5 p-4"><p className="text-xs text-slate-500">Trading</p><p className="mt-1 font-semibold">En desarrollo</p></div>
-            <div className="rounded-2xl bg-white/5 p-4"><p className="text-xs text-slate-500">Payments</p><p className="mt-1 font-semibold">Desactivados</p></div>
+
+        <aside className="relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#142638] via-[#101a28] to-[#0b111b] p-7 shadow-2xl shadow-cyan-950/20 sm:p-8">
+          <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
+          <div className="relative">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-slate-400">FTN / Overview</p>
+              <span className="rounded-full border border-amber-300/20 bg-amber-300/10 px-3 py-1 text-[11px] font-bold text-amber-200">BUILDING</span>
+            </div>
+            <h2 className="mt-8 text-3xl font-bold">Construido sobre confianza.</h2>
+            <p className="mt-3 max-w-sm leading-7 text-slate-400">Estamos desarrollando primero la base técnica, la seguridad y la experiencia del trader.</p>
+            <div className="mt-8 space-y-3">
+              {[
+                ["Experiencia web", "En desarrollo", "bg-cyan-400"],
+                ["Autenticación", "Pendiente de configurar", "bg-slate-500"],
+                ["Pagos y trading", "Desactivados", "bg-slate-500"],
+              ].map(([name, status, dot]) => (
+                <div key={name} className="flex items-center justify-between gap-4 rounded-xl border border-white/[.06] bg-black/20 px-4 py-3">
+                  <span className="text-sm text-slate-300">{name}</span>
+                  <span className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-400"><span className={`h-1.5 w-1.5 rounded-full ${dot}`} />{status}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="programas" className="border-y border-white/[.07] bg-white/[.015]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-400">Programas FTN</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold sm:text-4xl">Tu proceso. Tus reglas. Tu progreso.</h2>
+            <p className="max-w-md text-sm leading-6 text-slate-400">Los programas se encuentran en etapa de diseño y no están disponibles para compra.</p>
+          </div>
+          <div className="mt-9 grid gap-5 md:grid-cols-2">
+            {programs.map((program) => (
+              <article key={program.number} className="rounded-3xl border border-white/10 bg-[#0d1420] p-7 transition hover:border-cyan-400/30">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold tracking-[.2em] text-cyan-400">{program.number} / FTN</span>
+                  <span className="rounded-full bg-white/[.06] px-3 py-1 text-xs text-slate-400">Próximamente</span>
+                </div>
+                <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-slate-500">{program.label}</p>
+                <h3 className="mt-2 text-2xl font-bold">{program.name}</h3>
+                <p className="mt-3 min-h-14 leading-7 text-slate-400">{program.detail}</p>
+                <ul className="mt-6 space-y-3 border-t border-white/[.07] pt-5">
+                  {program.points.map((point) => <li key={point} className="flex items-center gap-3 text-sm text-slate-300"><span className="text-cyan-400">✓</span>{point}</li>)}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-      <section id="programas" className="mx-auto max-w-6xl px-6 pb-20">
-        <p className="text-sm font-semibold uppercase tracking-[.2em] text-cyan-400">Programas</p>
-        <h2 className="mb-8 mt-2 text-3xl font-bold">Elige tu camino</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {programs.map((p) => <article key={p.name} className="rounded-2xl border border-white/10 bg-white/[.03] p-6"><h3 className="text-xl font-bold">{p.name}</h3><p className="mt-3 leading-7 text-slate-400">{p.detail}</p><span className="mt-5 inline-block rounded-full bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-300">Próximamente</span></article>)}
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <p className="text-xs font-bold uppercase tracking-[.25em] text-cyan-400">Nuestra base</p>
+        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Una plataforma que empieza por hacer las cosas bien.</h2>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {principles.map(([title, detail], index) => (
+            <article key={title} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+              <span className="text-sm font-bold text-cyan-400">0{index + 1}</span>
+              <h3 className="mt-5 text-xl font-bold">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">{detail}</p>
+            </article>
+          ))}
         </div>
       </section>
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-slate-500">© {new Date().getFullYear()} FTN. Preview — no trading or payment services are currently offered.</footer>
+
+      <footer className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-8 text-xs leading-6 text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div><span className="font-black tracking-[.2em] text-white">FTN<span className="text-cyan-400">.</span></span><p className="mt-1">Funding & Trading Network</p></div>
+          <p className="max-w-2xl">Vista preliminar. FTN no ofrece actualmente servicios de corretaje, custodia, pagos, cuentas fondeadas ni ejecución de operaciones. No se aceptan depósitos.</p>
+          <span>© {new Date().getFullYear()} FTN</span>
+        </div>
+      </footer>
     </main>
   );
 }
