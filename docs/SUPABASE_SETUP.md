@@ -20,19 +20,21 @@ Add them to a local `.env.local` file:
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+NEXT_PUBLIC_SITE_URL=https://ftn-platform.vercel.app
 ```
 
 Never put a Supabase secret key, legacy `service_role` key, database password, or private key in a `NEXT_PUBLIC_*` variable or in GitHub. The FTN frontend does not need a service-role key.
 
-For deployment, add the same two public values in the hosting provider's server environment settings. Keep `.env.local` out of version control.
+For Vercel, add all three values in **Project → Settings → Environment Variables** for Production and Preview, then redeploy. `NEXT_PUBLIC_SITE_URL` must be the canonical public FTN URL (not `localhost`). Keep `.env.local` out of version control.
 
 ## 3. Configure email confirmation URLs
 
 In **Authentication → URL Configuration**:
 
-- Set the Site URL to the actual FTN origin when it exists.
-- Add `http://localhost:3000/auth/callback` to Redirect URLs for local testing.
-- Add the exact production callback URL after the production domain has been selected.
+- Set the Site URL to `https://ftn-platform.vercel.app` (or the verified custom domain once configured). Never leave it as `http://localhost:3000` in production.
+- Add `https://ftn-platform.vercel.app/auth/callback` to Redirect URLs.
+- Add `http://localhost:3000/auth/callback` only if local development is needed.
+- Save changes. Supabase only redirects to URLs allowed by this list.
 
 Keep email confirmation enabled. Configure a verified SMTP sender before inviting real users; the default email service is intended for limited testing.
 
@@ -49,7 +51,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000/register`, create a test user, and confirm the email. Then sign in at `/login`. The dashboard verifies signed claims on the server and redirects unauthenticated visitors to login.
+Open `https://ftn-platform.vercel.app/register` for the production smoke test (or `http://localhost:3000/register` locally), create a test user, and confirm the email. Verify the email link returns to the same environment where signup began. Then sign in at `/login`. The dashboard verifies signed claims on the server and redirects unauthenticated visitors to login.
 
 ## Security notes
 
